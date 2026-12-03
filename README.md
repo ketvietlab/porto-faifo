@@ -1,6 +1,8 @@
 # Porto Faifo
 
-Typefaces and symbols by [Két Việt](https://ketviet.vn) for user interfaces, with full Vietnamese support.
+Typefaces and symbols by Két Việt for user interfaces, with full Vietnamese support.
+
+**Website:** [portofaifo.com](https://portofaifo.com)
 
 **[Download the latest release](https://github.com/ketvietlab/porto-faifo/releases/latest)**
 
@@ -104,7 +106,7 @@ The last command builds the fonts and symbols, runs the checks and writes the pa
 ## Releasing
 
 1. Set `VERSION`, `meta.version` and `mono.version` in `design-system.json`
-   (1.2.0 is written `1.200`), and `meta.version` in `symbols/symbol-system.json`.
+   (1.2.0 is written `1.200`, 1.2.3 `1.203`), and `meta.version` in `symbols/symbol-system.json`.
 2. Add a `## <version>` section to `CHANGELOG.md`.
 3. Run `scripts/release.py`, commit the build output and push `main`.
 4. Run `scripts/release.py --publish`: it rebuilds, checks, tags `v<version>` and creates the

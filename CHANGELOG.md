@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.1
+
+- **Porto Faifo Sans** softens the heavy weights. Bold 700, ExtraBold 800, and Black 900 keep a round inner turn where a thick stroke used to close it into a corner: the hooks of `t`, `f`, and `g`. Bold and ExtraBold round the counters of `B`, `P`, `R`, and `Þ`, and smooth the join of the numeral `5`. ExtraBold and Black also open the lowercase `s`, shorten the wedge of `6` and `9`, and round the hook of `J`. Light 300 to SemiBold 600 keep their outlines. Advance widths and kerning are unchanged in every weight.
+- **All fonts** now name `https://portofaifo.com` as the vendor URL, and report font version 1.101.
+
+| Package | Contents |
+| --- | --- |
+| `PFSans-1.1.1.zip` | OTF, TTF, WOFF2, Optical, and variable fonts |
+| `PFMono-1.1.1.zip` | OTF, TTF, and WOFF2 |
+| `PFSymbols-1.1.1.zip` | SVG files, sprites, manifest, and preview page |
+| `SHA256SUMS.txt` | Checksums for the three ZIP files |
+
+Licence: SIL Open Font License 1.1.
+
 ## 1.1.0
 
 - **Porto Faifo Sans** adds SemiBold 600 and ExtraBold 800 in the static, Optical, and variable builds. Black 900 refines the lowercase `a`, the numeral `5`, and Vietnamese circumflexes. Figures are now proportional by default. Use `tnum` for equal-width figures in tables.

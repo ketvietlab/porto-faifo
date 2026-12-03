@@ -46,8 +46,10 @@ def sh(*cmd, capture=False) -> str:
 
 def release_version() -> str:
     version = (ROOT / "VERSION").read_text().strip()
-    major, minor, _ = version.split(".")
-    font = f"{major}.{int(minor) * 100:03d}"
+    major, minor, patch = version.split(".")
+    # Two digits for the patch: 1.1.1 is font version 1.101, so every release
+    # reports its own version in the name table.
+    font = f"{major}.{int(minor) * 100 + int(patch):03d}"
     found = {
         "design-system.json meta.version": (load().meta.version, font),
         "design-system.json mono.version": (load("Regular", mono=True).meta.version, font),

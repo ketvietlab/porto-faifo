@@ -3,7 +3,7 @@ terminals cut horizontally, the arch shoulder on 5, the 0 oval on 6 9, rings on 
 
 from __future__ import annotations
 
-from .geometry import Contour, add, flatten, intersect_lines, mul, offset_line, polygon, rect, stroke, superellipse, vec
+from .geometry import Contour, add, cubic_point, cubic_t_at, flatten, intersect_lines, mul, offset_line, polygon, rect, stroke, superellipse, vec
 from .glyphs import Glyph
 from .upper import hcut_centre
 
@@ -82,11 +82,17 @@ class FigureMixin:
         edge_at = lambda y: xs + w_v + lean * (y - y_sb)
         join, a_join = (edge_at(0.585 * C), 0.585 * C), 62.0
         blend = self.sh.get("fiveFootBlend", 0)
+        y_ap = 0.645 * C
+        # The crotch never sits above the bowl's inner top (Bold's bowl is that
+        # thick): the blend rises as far as it takes, or the inner curve
+        # would dip and climb back into the vertical.
+        # From Bold up only: the lighter weights' small figures keep their drawing.
+        if self.sys.wght >= 700:
+            blend = max(blend, min(1.0, (0.50 * C - (y_ap - top + 6)) / (0.50 * C - y_sb)))
         crotch_y = 0.50 * C + blend * (y_sb - 0.50 * C)
         crotch = (edge_at(crotch_y) - 36 * blend, crotch_y)
         a_crotch = 238 - 58 * blend
         edge = crotch[0]
-        y_ap = 0.645 * C
         y_r = 0.31 * C
         start = add(join, mul(vec(a_join), -110))
         c = Contour(start).line(join)
@@ -119,7 +125,7 @@ class FigureMixin:
         y_bt = 0.645 * C  # bowl top
         cy = (y_bt + B) / 2  # bowl right extreme
         y_l = 0.50 * C  # outer left extreme, level with the crotch so the stroke keeps the figure side
-        y_j = y_l  # crotch: bowl top meets the inner edge of the stroke (thinned to ~0.67 side, like n)
+        y_j = self.sh.get("sixJoin", 0.50) * C  # crotch: bowl top meets the inner edge of the stroke (thinned to ~0.67 side, like n)
         y_t = (0.775 - self.sh.terminalClose) * C  # terminal height
         x_to, cut = W - 40, side + 10  # terminal outer end and horizontal cut length
         k_ll = ko + 0.05  # outline lower left: the taller 0 curve, filled out a little
@@ -129,7 +135,11 @@ class FigureMixin:
         c.curve((W / 2, B), 270, 0, k_ll)
         c.curve((W, cy), 0, 90, ko)
         c.curve((0.54 * W, y_bt), 90, 180, ko)
-        c.curve((side, y_j), 180, 236, k.shoulderOuter)
+        # A join above the left extreme meets the stroke where the outline
+        # has already turned in: the crotch moves in with it (figure side kept).
+        top_left = [(0.52 * W, T), *Contour((0.52 * W, T)).curve((0, y_l), 180, 270, ko).segments[0][1:]]
+        x_j = side + (cubic_point(top_left, cubic_t_at(top_left, y_j, 1)[0])[0] if y_j > y_l else 0)
+        c.curve((x_j, y_j), 180, 236, k.shoulderOuter)
         c.curve((0.54 * W, T - top), 90, 0, ki)
         c.curve((x_to - cut, y_t), 0, 284, ki, kt)
         outline = c.close().oriented(True)

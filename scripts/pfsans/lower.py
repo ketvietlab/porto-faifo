@@ -90,6 +90,9 @@ class LowerMixin:
         bt = st.roundLowerTop - 6
         y_rv = B + 400
         y_t = B + 240 + self.sh.terminalClose * X
+        # The terminal stays taller than the tail is thick, so the tail keeps
+        # a round inner turn.
+        y_t = B + bt + self.inner_turn(y_t - B - bt, 105)
         ko, ki, kt = k.outer, k.inner, k.terminal
         c = Contour((W, X)).line((W, y_rv))
         c.curve((0.49 * W, B), 270, 180, ko)

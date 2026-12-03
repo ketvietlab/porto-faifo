@@ -115,6 +115,14 @@ class Builder:
         inner = superellipse(cx, icy, rx - side, iry, k_in).reversed()
         return [outer, inner]
 
+    def inner_turn(self, room, radius):
+        """Height a stroke's inner turn needs above the stroke it turns
+        into: ``room`` as constructed, or at least hookInnerTurn x
+        ``radius`` in the masters that set it.  A heavy tail otherwise grows
+        as thick as the turn is high and the inside closes to a corner."""
+        soft = self.sh.get("hookInnerTurn", 0) if self.sys.wght >= 700 else 0  # not the interpolated lighter weights
+        return max(room, soft * radius) if soft else room
+
     def oval_right_x(self, cx, cy, rx, ry, y):
         """x of an outer oval's right edge at height ``y`` (upper half)."""
         q = oval_quadrants(cx, cy, rx, ry, self.ten.outer)[0]
@@ -277,6 +285,10 @@ class Builder:
         ``base``; mirror the result for left or upward hooks (j, f)."""
         k = self.ten
         y_end = base - o / 2
+        # The inner bend stays a round turn above the tail; the outer bend
+        # rises with it, so the stroke keeps its weight round the hook.
+        lift = self.inner_turn(bend_i - bottom_t + o, 1.2 * apex_i) - (bend_i - bottom_t + o)
+        bend_o, bend_i = bend_o + lift, bend_i + lift
         c = Contour((x0, top))
         c.line((x0, base + bend_o))
         c.curve((x0 + S + apex_o, base - o), 270, 0, k.outer)
@@ -292,6 +304,8 @@ class Builder:
         that is cut horizontally at ``y_cut`` (J): the c terminal on a stem."""
         k = self.ten
         rx, ry = xr - xm, yj + o
+        # The cut stays a round turn above the counter's floor.
+        y_cut = bottom_t - o + self.inner_turn(y_cut - bottom_t + o, 90)
         o_q = oval_quadrants(xm, yj, rx, ry, k.outer)
         o_l = list(superellipse(xm, yj, rx, ry, k.terminal, k.outer).beziers())[2]
         i_q = oval_quadrants(xm, yj, rx - S, ry - bottom_t, k.inner)
@@ -560,7 +574,7 @@ class Builder:
         g.anchors = {"top": (W / 2, self.xh), "bottom": (W / 2, 0), "ogonek": (W * 0.6, 0)}
         return g.shifted(self.sp.lowerRound)
 
-    def s_shape(self, W, H, o, side, top_t, bot_t, opening=0) -> Contour:
+    def s_shape(self, W, H, o, side, top_t, bot_t, opening=0, extremes=None, spine=None) -> Contour:
         """The S master: two ovals stacked (the upper one inset by
         sUpperInset), each cut by a horizontal terminal like c, joined by a
         shallow spine.  The spine edges leave the ovals' vertical extremes
@@ -569,7 +583,8 @@ class Builder:
         k, sh = self.ten, self.sh
         T, B = H + o, -o
         inset = sh.sUpperInset * W
-        yu, yl = sh.sExtremeUpper * H, sh.sExtremeLower * H
+        eu, el = extremes or (sh.sExtremeUpper, sh.sExtremeLower)
+        yu, yl = eu * H, el * H
         # Upper oval: left extreme (inset, yu), top T; lower: right extreme (W, yl), bottom B.
         urx, ury, lrx, lry = W / 2 - inset, T - yu, W / 2, yl - B
         uo = oval_quadrants(W / 2, yu, urx, ury, k.outer)
@@ -585,7 +600,7 @@ class Builder:
         # Spine: centre between the extremes, edges offset along the normal.
         a = sh.sSpineAngle
         centre = ((inset + W) / 2, (yu + yl) / 2)
-        n_up = mul(vec(90 - a), sh.sSpineWeight * side / 2)
+        n_up = mul(vec(90 - a), (spine or sh.sSpineWeight) * side / 2)
         m_up, m_lo = add(centre, n_up), add(centre, mul(n_up, -1))
         ul_o, ul_i = (inset, yu), (inset + side, yu)
         lr_o, lr_i = (W, yl), (W - side, yl)
@@ -610,7 +625,13 @@ class Builder:
         W, X = self.wd.s, self.xh
         side = st.sSide - self.sh.get("lowerSSideRelief", 0)
         s = self.s_shape(W, X, self.ox, side, st.roundLowerTop - 4, st.roundLowerTop,
-                         opening=self.sh.get("lowerSOpening", 0))
+                         opening=self.sh.get("lowerSOpening", 0),
+                         # At x-height Black's three strokes leave the apertures too
+                         # little room for a round end: the ovals move together and
+                         # the spine gives up some weight.
+                         extremes=(self.sh.get("lowerSExtremeUpper", self.sh.sExtremeUpper),
+                                   self.sh.get("lowerSExtremeLower", self.sh.sExtremeLower)),
+                         spine=self.sh.get("lowerSSpineWeight", self.sh.sSpineWeight))
         g = Glyph("s", [0x73], 2 * 92 + W, [s], note="two stacked ovals cut like c + shallow spine of near-stem weight")
         g.anchors = {"top": (W / 2, X), "bottom": (W / 2, 0)}
         return g.shifted(92)

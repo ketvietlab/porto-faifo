@@ -137,6 +137,7 @@ def apply_mono(raw: dict, master: str) -> None:
     pen = _pen_at(raw, w)
     entry = {**pen, "wght": raw["masters"][master]["wght"], "comment": f"Mono {master} on the wght {w} pen."}
     entry["proportions"] = {**raw["proportions"], **pen.get("proportions", {}), **mono["proportions"]}
+    entry["shapes"] = {**pen.get("shapes", {}), **{k: v for k, v in mono.get("shapes", {}).items() if k != "comment"}}
     entry["stroke"] = {k: round(v * mono.get("strokeFactor", {}).get(k, 1)) for k, v in pen["stroke"].items()}
     raw["masters"][master] = entry
     for key in ("familyName", "sourceFamily", "brandName", "version"):

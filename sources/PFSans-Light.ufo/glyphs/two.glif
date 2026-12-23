@@ -6,33 +6,35 @@
     <contour>
       <point x="173.0" y="1034.0" type="curve"/>
       <point x="334.0" y="1034.0" type="line"/>
-      <point x="384.0" y="1233.0"/>
-      <point x="508.0" y="1355.0"/>
-      <point x="638.0" y="1355.0" type="curve" smooth="yes"/>
+      <point x="358.0" y="1233.0"/>
+      <point x="484.0" y="1355.0"/>
+      <point x="660.0" y="1355.0" type="curve" smooth="yes"/>
       <point x="829.0" y="1355.0"/>
-      <point x="967.0" y="1208.0"/>
-      <point x="967.0" y="1005.0" type="curve" smooth="yes"/>
-      <point x="967.0" y="898.0"/>
-      <point x="615.0" y="526.0"/>
-      <point x="149.0" y="135.0" type="curve"/>
+      <point x="967.0" y="1241.0"/>
+      <point x="967.0" y="1082.0" type="curve" smooth="yes"/>
+      <point x="967.0" y="969.0"/>
+      <point x="897.0" y="833.0"/>
+      <point x="735.0" y="681.0" type="curve" smooth="yes"/>
+      <point x="149.0" y="135.0" type="line"/>
       <point x="149.0" y="0.0" type="line"/>
       <point x="1136.0" y="0.0" type="line"/>
       <point x="1136.0" y="135.0" type="line"/>
-      <point x="340.0" y="135.0" type="line"/>
-      <point x="782.0" y="506.0"/>
-      <point x="1116.0" y="882.0"/>
-      <point x="1116.0" y="1019.0" type="curve" smooth="yes"/>
-      <point x="1116.0" y="1293.0"/>
+      <point x="329.0" y="135.0" type="line"/>
+      <point x="830.0" y="602.0" type="line" smooth="yes"/>
+      <point x="1030.0" y="789.0"/>
+      <point x="1116.0" y="957.0"/>
+      <point x="1116.0" y="1104.0" type="curve" smooth="yes"/>
+      <point x="1116.0" y="1326.0"/>
       <point x="920.0" y="1484.0"/>
-      <point x="638.0" y="1484.0" type="curve" smooth="yes"/>
-      <point x="430.0" y="1484.0"/>
-      <point x="243.0" y="1313.0"/>
+      <point x="663.0" y="1484.0" type="curve" smooth="yes"/>
+      <point x="396.0" y="1484.0"/>
+      <point x="207.0" y="1313.0"/>
     </contour>
   </outline>
   <lib>
     <dict>
       <key>vn.ketviet.construction</key>
-      <string>c-like top + one-curve spine + base at cap-bar weight</string>
+      <string>c-like top + straight spine + base at cap-bar weight</string>
     </dict>
   </lib>
 </glyph>

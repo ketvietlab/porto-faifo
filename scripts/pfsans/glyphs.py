@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from .geometry import (
     Contour,
     add,
+    balance_node,
     cubic_point,
     cubic_t_at,
     intersect_lines,
@@ -146,6 +147,13 @@ class Builder:
         outer2 = [apex, *Contour(apex).curve(right, 0, 270, k.shoulderOuter).segments[0][1:]]
         inner1 = [inner_right, *Contour(inner_right).curve(inner_apex, 90, 180, k.shoulderInner).segments[0][1:]]
         inner2 = [inner_apex, *Contour(inner_apex).curve(crotch, 180, a_crotch, k.shoulderInner).segments[0][1:]]
+        # The apex slides to where both flanks bend equally, or the short rise
+        # out of the stem peaks against the long fall to the right.
+        balance = sh.get("curveBalance", 0)
+        apex = balance_node(outer1, outer2, balance)
+        inner_apex = balance_node(inner1, inner2, balance)
+        outer1[-1] = outer2[0] = apex
+        inner1[-1] = inner2[0] = inner_apex
         ext = 110
         start = add(join, mul(vec(a_join), -ext))
         return dict(
@@ -212,7 +220,7 @@ class Builder:
         c.curve(p["i_top"], 90, 0, k_i)
         c.curve((xs, p["y_tc"]), 0, 360 - a_c, k_i, self.ten.shoulderInner)
         c.line((xs + inset, p["y_tc"]))
-        return c.close().oriented(True)
+        return c.close().balanced(self.sh.get("curveBalance", 0)).oriented(True)
 
     def cut_ring(self, cx, cy, rx, ry, side, top, y_upper, y_lower, k_out=None, k_in=None, k_right=None):
         """Ring opened on the right by two horizontal terminal cuts (c)."""
@@ -605,9 +613,13 @@ class Builder:
         ul_o, ul_i = (inset, yu), (inset + side, yu)
         lr_o, lr_i = (W, yl), (W - side, yl)
         ks = sh.sSpineTension
+        # Inside, the counter's end is a small round turn between the stroke
+        # above and the spine: long handles on both sides keep it a half circle
+        # instead of the point of a flat ellipse.
+        k_end, k_run = sh.get("sCounterEnd", 0) or k.inner, sh.get("sCounterRun", 0) or ks
         c = _contour_from_beziers([_cut(uo[0], y_ut, 1, "after"), uo[1]])
         c.curve(m_lo, 270, 360 - a, k.outer, ks)
-        c.curve(lr_i, 360 - a, 270, ks, k.inner)
+        c.curve(lr_i, 360 - a, 270, k_run, k_end)
         for seg in (_reverse_seg(li[3]), _cut(_reverse_seg(li[2]), y_lt, 1, "before")):
             c.cubic(*seg[1:])
         o_l = _cut(lo[2], y_lt, 1, "after")
@@ -615,10 +627,10 @@ class Builder:
         for seg in (o_l, lo[3]):
             c.cubic(*seg[1:])
         c.curve(m_up, 90, 180 - a, k.outer, ks)
-        c.curve(ul_i, 180 - a, 90, ks, k.inner)
+        c.curve(ul_i, 180 - a, 90, k_run, k_end)
         for seg in (_reverse_seg(ui[1]), _cut(_reverse_seg(ui[0]), y_ut, 1, "before")):
             c.cubic(*seg[1:])
-        return c.close().oriented(True)
+        return c.close().balanced(sh.get("curveBalance", 0)).oriented(True)
 
     def s(self):
         st = self.st
@@ -770,20 +782,32 @@ class Builder:
         y_t = (0.705 - self.sh.terminalClose) * C
         t_o, t_i = (24, y_t), (24 + side + 12, y_t)
         apex_o, apex_i = (0.5 * W, T), (0.5 * W, T - top)
-        r_o, r_i = (W - 10, 0.7 * C), (W - 10 - side, 0.69 * C)
-        a_sp = 40.0  # spine angle above horizontal where it lands on the base
+        sh = self.sh
+        a_t, a_sp = sh.twoTerminalAngle, sh.twoSpineAngle  # above horizontal
+        rise = math.tan(math.radians(a_sp))
         sw = st.figureStem * 0.84 / math.sin(math.radians(a_sp))
         ko, ki, kt = k.outer, k.inner, k.terminal
+        # The spine is straight.  Each side of the bowl turns into it over
+        # ``drop``, the height between the bowl's extreme and the point where
+        # the spine's edge would meet that vertical, then runs on along it.
+        y_r = sh.twoBowlExtreme * C
+        r_o, r_i = (W - 10, y_r), (W - 10 - side, y_r - 0.01 * C)
+
+        def neck(r, x_foot):
+            drop = r[1] - (base + (r[0] - x_foot) * rise)
+            return add((r[0], r[1] - drop), mul(vec(180 + a_sp), sh.twoNeckRun * drop))
+
+        n_o, n_i = neck(r_o, sw), neck(r_i, 0)
         c = Contour(t_o)
-        c.curve(apex_o, 76, 0, kt, ko)
+        c.curve(apex_o, a_t, 0, kt, ko)
         c.curve(r_o, 0, 270, ko)
-        c.curve((sw, base), 270, 180 + a_sp, ko, 0.57)
-        c.line((W + 10, base)).line((W + 10, 0)).line((0, 0)).line((0, base))
-        c.curve(r_i, a_sp, 90, 0.57, ki)
+        c.curve(n_o, 270, 180 + a_sp, 0.62, 0.7)
+        c.line((sw, base)).line((W + 10, base)).line((W + 10, 0)).line((0, 0)).line((0, base)).line(n_i)
+        c.curve(r_i, a_sp, 90, 0.7, 0.62)
         c.curve(apex_i, 90, 180, ki)
-        c.curve(t_i, 180, 256, ki, kt)
-        two = c.close().oriented(True)
-        g = Glyph("two", [0x32], adv, [two], note="c-like top + one-curve spine + base at cap-bar weight")
+        c.curve(t_i, 180, 180 + a_t, ki, kt)
+        two = c.close().balanced(sh.get("curveBalance", 0)).oriented(True)
+        g = Glyph("two", [0x32], adv, [two], note="c-like top + straight spine + base at cap-bar weight")
         return g.shifted((adv - W) / 2)
 
     def space(self):

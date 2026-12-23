@@ -134,7 +134,7 @@
       <key>lcaron</key>
       <integer>-80</integer>
       <key>rcaron</key>
-      <integer>-56</integer>
+      <integer>-76</integer>
       <key>thorn</key>
       <integer>-80</integer>
       <key>uni0137</key>
@@ -152,7 +152,7 @@
       <key>uni1EAD</key>
       <integer>-141</integer>
       <key>uni1EC9</key>
-      <integer>-49</integer>
+      <integer>-47</integer>
       <key>uni1ECB</key>
       <integer>-99</integer>
     </dict>
@@ -195,7 +195,7 @@
       <key>lcaron</key>
       <integer>-80</integer>
       <key>rcaron</key>
-      <integer>-56</integer>
+      <integer>-76</integer>
       <key>thorn</key>
       <integer>-80</integer>
       <key>uni0137</key>
@@ -213,7 +213,7 @@
       <key>uni1EAD</key>
       <integer>-141</integer>
       <key>uni1EC9</key>
-      <integer>-49</integer>
+      <integer>-47</integer>
       <key>uni1ECB</key>
       <integer>-99</integer>
     </dict>
@@ -230,7 +230,7 @@
       <key>itilde</key>
       <integer>125</integer>
       <key>uni1EC9</key>
-      <integer>-35</integer>
+      <integer>-37</integer>
     </dict>
     <key>W</key>
     <dict>
@@ -245,7 +245,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>uni1EC9</key>
-      <integer>-34</integer>
+      <integer>-35</integer>
     </dict>
     <key>Wacute</key>
     <dict>
@@ -260,7 +260,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>uni1EC9</key>
-      <integer>-34</integer>
+      <integer>-35</integer>
     </dict>
     <key>Wcircumflex</key>
     <dict>
@@ -275,7 +275,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>uni1EC9</key>
-      <integer>-34</integer>
+      <integer>-35</integer>
     </dict>
     <key>Wdieresis</key>
     <dict>
@@ -290,7 +290,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>uni1EC9</key>
-      <integer>-34</integer>
+      <integer>-35</integer>
     </dict>
     <key>Wgrave</key>
     <dict>
@@ -305,7 +305,7 @@
       <key>itilde</key>
       <integer>126</integer>
       <key>uni1EC9</key>
-      <integer>-34</integer>
+      <integer>-35</integer>
     </dict>
     <key>X</key>
     <dict>
@@ -347,7 +347,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -355,7 +355,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -392,7 +392,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -400,7 +400,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -437,7 +437,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -445,7 +445,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -482,7 +482,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -490,7 +490,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -527,7 +527,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -535,9 +535,20 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
+    </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>icircumflex</key>
+      <integer>96</integer>
+      <key>idieresis</key>
+      <integer>65</integer>
+      <key>imacron</key>
+      <integer>15</integer>
+      <key>itilde</key>
+      <integer>78</integer>
     </dict>
     <key>f</key>
     <dict>
@@ -853,7 +864,7 @@
       <key>lcaron</key>
       <integer>-80</integer>
       <key>rcaron</key>
-      <integer>-56</integer>
+      <integer>-76</integer>
       <key>thorn</key>
       <integer>-80</integer>
       <key>uni0137</key>
@@ -871,7 +882,7 @@
       <key>uni1EAD</key>
       <integer>-141</integer>
       <key>uni1EC9</key>
-      <integer>-49</integer>
+      <integer>-47</integer>
       <key>uni1ECB</key>
       <integer>-99</integer>
     </dict>
@@ -938,9 +949,13 @@
     <key>uni1EBE</key>
     <dict>
       <key>uni1EAB</key>
-      <integer>16</integer>
+      <integer>50</integer>
       <key>uni1EB5</key>
-      <integer>7</integer>
+      <integer>19</integer>
+      <key>uni1EC5</key>
+      <integer>-3</integer>
+      <key>uni1ED7</key>
+      <integer>-9</integer>
     </dict>
     <key>uni1EF4</key>
     <dict>
@@ -975,7 +990,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -983,7 +998,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -1029,7 +1044,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -1037,7 +1052,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
@@ -1074,7 +1089,7 @@
       <key>lcaron</key>
       <integer>-68</integer>
       <key>rcaron</key>
-      <integer>-45</integer>
+      <integer>-64</integer>
       <key>thorn</key>
       <integer>-68</integer>
       <key>uni0137</key>
@@ -1082,7 +1097,7 @@
       <key>uni013C</key>
       <integer>-68</integer>
       <key>uni1EC9</key>
-      <integer>-37</integer>
+      <integer>-38</integer>
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>

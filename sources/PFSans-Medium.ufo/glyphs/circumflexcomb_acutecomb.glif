@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflexcomb_acutecomb" format="2">
   <anchor x="0" y="1088" name="_top"/>
-  <anchor x="0" y="1994" name="top"/>
+  <anchor x="0" y="2012" name="top"/>
   <outline>
     <component base="circumflexcomb"/>
-    <component base="acutecomb" xOffset="349" yOffset="276"/>
+    <component base="acutecomb" xOffset="365" yOffset="294"/>
   </outline>
   <lib>
     <dict>

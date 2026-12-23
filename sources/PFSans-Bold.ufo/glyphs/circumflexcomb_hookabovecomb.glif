@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflexcomb_hookabovecomb" format="2">
   <anchor x="0" y="1088" name="_top"/>
-  <anchor x="0" y="2027" name="top"/>
+  <anchor x="0" y="2071" name="top"/>
   <outline>
     <component base="circumflexcomb"/>
-    <component base="hookabovecomb" xOffset="241" yOffset="276"/>
+    <component base="hookabovecomb" xOffset="249" yOffset="309"/>
   </outline>
   <lib>
     <dict>

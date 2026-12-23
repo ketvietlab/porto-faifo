@@ -104,6 +104,7 @@ PAIRS = {
 
 HORN = "̛"
 KEEP_LEFT_ONLY = {"ď", "ľ", "ť", "Ľ"}
+REACHING = ("dcroat",)  # the bar of đ reaches towards the marks of the next letter (đĩa)
 
 
 def _base_char(glyph: Glyph) -> str | None:
@@ -188,7 +189,8 @@ def _profile(name, glyphs, ys=YS, steps=12):
 def collision_exceptions(glyphs, groups, kerning) -> dict:
     """Glyph-pair exceptions that ease a group value just enough to keep
     ``MIN_GAP`` (e.g. T + ĩ, where the mark would hit the T arm); where the
-    pair collides even unkerned the exception is positive."""
+    pair collides even unkerned the exception is positive.  ``REACHING``
+    glyphs are also checked against the letters they have no value with."""
     cache = {}
 
     def prof(n):
@@ -196,19 +198,22 @@ def collision_exceptions(glyphs, groups, kerning) -> dict:
             cache[n] = _profile(n, glyphs)
         return cache[n]
 
+    pairs = {(a, b): value for (g1, g2), value in kerning.items() for a in groups[g1] for b in groups[g2]}
+    letters = [n for n, g in glyphs.items() if g.width and g.unicodes and unicodedata.category(chr(g.unicodes[0]))[0] in "LP"]
+    for a in REACHING:
+        for b in letters if a in glyphs else ():
+            pairs.setdefault((a, b), 0)
+
     out = {}
-    for (g1, g2), value in kerning.items():
-        for a in groups[g1]:
-            ra = prof(a)[1]
-            for b in groups[g2]:
-                lb = prof(b)[0]
-                ok = np.isfinite(ra) & np.isfinite(lb)
-                if not ok.any():
-                    continue
-                gap = (glyphs[a].width + value + lb[ok] - ra[ok]).min()
-                if gap < MIN_GAP:
-                    # May turn positive: T + ĩ collide even unkerned.
-                    out[(a, b)] = int(np.ceil(value + MIN_GAP - gap))
+    for (a, b), value in pairs.items():
+        ra, lb = prof(a)[1], prof(b)[0]
+        ok = np.isfinite(ra) & np.isfinite(lb)
+        if not ok.any():
+            continue
+        gap = (glyphs[a].width + value + lb[ok] - ra[ok]).min()
+        if gap < MIN_GAP:
+            # May turn positive: T + ĩ collide even unkerned.
+            out[(a, b)] = int(np.ceil(value + MIN_GAP - gap))
     return out
 
 

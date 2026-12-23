@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.1.2
+
+- **Porto Faifo Sans** redraws the shapes that looked rough at heading sizes, in every weight. Advance widths are unchanged; kerning changes only where a redrawn mark needs a different clearance.
+  - `2` has a round neck and a straight spine.
+  - `n`, `m`, `h`, `r`, and `u` have a round shoulder. `b`, `d`, `p`, `q`, and `g` lose the corners where the counter meets the stem.
+  - `s` and `S` have rounder counters.
+  - The circumflex and caron are steeper, with a deeper notch. The hook above has an open counter. The horn of `ơ`, `ư`, `Ơ`, and `Ư` runs on from the top of the letter.
+  - The bar of `đ` runs twice as far to the left of the stem, and further to the right, so `đ` no longer reads as `d` at text sizes. `₫` follows it. Kerning keeps the bar clear of the tilde in `đĩ`.
+- **Porto Faifo Symbols** redraws `coin-dong` and `coin-dong-fill`, which take their `₫` from Porto Faifo Sans. The other symbols are unchanged.
+- **Porto Faifo Mono** keeps its outlines and metrics.
+- **All fonts** report font version 1.102.
+
+| Package | Contents |
+| --- | --- |
+| `PFSans-1.1.2.zip` | OTF, TTF, WOFF2, Optical, and variable fonts |
+| `PFMono-1.1.2.zip` | OTF, TTF, and WOFF2 |
+| `PFSymbols-1.1.2.zip` | SVG files, sprites, manifest, and preview page |
+| `SHA256SUMS.txt` | Checksums for the three ZIP files |
+
+Licence: SIL Open Font License 1.1.
+
 ## 1.1.1
 
 - **Porto Faifo Sans** softens the heavy weights. Bold 700, ExtraBold 800, and Black 900 keep a round inner turn where a thick stroke used to close it into a corner: the hooks of `t`, `f`, and `g`. Bold and ExtraBold round the counters of `B`, `P`, `R`, and `Þ`, and smooth the join of the numeral `5`. ExtraBold and Black also open the lowercase `s`, shorten the wedge of `6` and `9`, and round the hook of `J`. Light 300 to SemiBold 600 keep their outlines. Advance widths and kerning are unchanged in every weight.

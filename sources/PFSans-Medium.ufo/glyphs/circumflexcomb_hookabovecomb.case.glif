@@ -4,7 +4,7 @@
   <anchor x="0" y="2020" name="top"/>
   <outline>
     <component base="circumflexcomb.case"/>
-    <component base="hookabovecomb.case" xOffset="291" yOffset="128"/>
+    <component base="hookabovecomb.case" xOffset="295" yOffset="128"/>
   </outline>
   <lib>
     <dict>

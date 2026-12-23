@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.2
 
 - **Porto Faifo Sans** redraws the shapes that looked rough at heading sizes, in every weight. Advance widths are unchanged; kerning changes only where a redrawn mark needs a different clearance.
   - `2` has a round neck and a straight spine.
@@ -9,7 +9,17 @@
   - The circumflex and caron are steeper, with a deeper notch. The hook above has an open counter. The horn of `ơ`, `ư`, `Ơ`, and `Ư` runs on from the top of the letter.
   - The bar of `đ` runs twice as far to the left of the stem, and further to the right, so `đ` no longer reads as `d` at text sizes. `₫` follows it. Kerning keeps the bar clear of the tilde in `đĩ`.
 - **Porto Faifo Symbols** redraws `coin-dong` and `coin-dong-fill`, which take their `₫` from Porto Faifo Sans. The other symbols are unchanged.
-- **Porto Faifo Mono** is unchanged.
+- **Porto Faifo Mono** keeps its outlines and metrics.
+- **All fonts** report font version 1.102.
+
+| Package | Contents |
+| --- | --- |
+| `PFSans-1.1.2.zip` | OTF, TTF, WOFF2, Optical, and variable fonts |
+| `PFMono-1.1.2.zip` | OTF, TTF, and WOFF2 |
+| `PFSymbols-1.1.2.zip` | SVG files, sprites, manifest, and preview page |
+| `SHA256SUMS.txt` | Checksums for the three ZIP files |
+
+Licence: SIL Open Font License 1.1.
 
 ## 1.1.1
 

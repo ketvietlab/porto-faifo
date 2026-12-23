@@ -153,6 +153,29 @@ class Contour:
         ccw = self.signed_area() > 0
         return self if ccw == counter_clockwise else self.reversed()
 
+    def balanced(self, amount: float = 1.0) -> "Contour":
+        """Even out the curvature where two curves meet smoothly.
+
+        A smooth node slides along its own tangent until both sides bend
+        equally there; the handles stay where they are.  An extreme keeps its
+        extreme, so stroke weights and widths hold.  Without this a short
+        curve meeting a long one bends several times harder on one side: a
+        smooth join on paper that reads as a corner at display sizes.
+        ``amount`` blends from the construction point (0) to equal bend (1)."""
+        if not amount:
+            return self
+        segs = list(self.beziers())
+        nodes = [seg[0] for seg in segs]
+        for i, cur in enumerate(segs):
+            prev = segs[i - 1]
+            if len(prev) == 4 and len(cur) == 4:
+                nodes[i] = balance_node(prev, cur, amount)
+        out = Contour(nodes[0])
+        for i, seg in enumerate(segs):
+            end = nodes[(i + 1) % len(segs)]
+            out.segments.append(("line", end) if len(seg) == 2 else ("curve", seg[1], seg[2], end))
+        return out.close()
+
     def transformed(self, fn) -> "Contour":
         out = Contour(fn(self.start))
         for seg in self.segments:
@@ -250,6 +273,26 @@ class Contour:
             else:
                 pen.curveTo(r(seg[1]), r(seg[2]), r(seg[3]))
         pen.closePath()
+
+
+def balance_node(before, after, amount: float = 1.0) -> Point:
+    """The point between two cubics where their curvatures agree.
+
+    For handle lengths a, b along the tangent and outer handles at distances
+    p, q from it, the curvatures 2p/3a^2 and 2q/3b^2 are equal at
+    a : b = sqrt(p) : sqrt(q).  Corners and inflections are left alone."""
+    node, a, b = after[0], before[2], after[1]
+    span = dist(a, b)
+    if dist(a, node) < 1e-6 or dist(node, b) < 1e-6 or span < 1e-6:
+        return node
+    if abs(cross(sub(node, a), sub(b, node))) > 0.02 * dist(a, node) * dist(node, b):
+        return node
+    unit = mul(sub(b, a), 1 / span)
+    p, q = cross(unit, sub(before[1], a)), cross(unit, sub(after[2], a))
+    if p * q <= 0:
+        return node
+    p, q = math.sqrt(abs(p)), math.sqrt(abs(q))
+    return lerp(node, lerp(a, b, p / (p + q)), amount)
 
 
 def flatten(seg, steps: int = 16):

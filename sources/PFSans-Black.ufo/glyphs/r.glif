@@ -18,14 +18,14 @@
       <point x="511.0" y="628.0" type="line"/>
       <point x="520.0" y="732.0"/>
       <point x="606.0" y="808.0"/>
-      <point x="716.0" y="808.0" type="curve" smooth="yes"/>
-      <point x="796.0" y="808.0"/>
+      <point x="731.0" y="808.0" type="curve" smooth="yes"/>
+      <point x="800.0" y="808.0"/>
       <point x="861.0" y="785.0"/>
-      <point x="889.0" y="749.0" type="curve"/>
-      <point x="889.0" y="1098.0" type="line"/>
-      <point x="851.0" y="1103.0"/>
-      <point x="810.0" y="1106.0"/>
-      <point x="768.0" y="1106.0" type="curve" smooth="yes"/>
+      <point x="889.0" y="750.0" type="curve"/>
+      <point x="889.0" y="1105.0" type="line"/>
+      <point x="879.0" y="1106.0"/>
+      <point x="868.0" y="1106.0"/>
+      <point x="858.0" y="1106.0" type="curve" smooth="yes"/>
       <point x="690.0" y="1106.0"/>
       <point x="587.0" y="1025.0"/>
       <point x="511.0" y="903.0" type="curve" smooth="yes"/>

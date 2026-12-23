@@ -19,7 +19,7 @@ import unicodedata
 
 from fontTools.agl import UV2AGL
 
-from .geometry import Contour, polygon, rect, superellipse
+from .geometry import Contour, cubic_point, oval_quadrants, polygon, rect, superellipse, tangent_angle
 from .glyphs import Builder, Glyph
 
 TOP_MARKS = {
@@ -72,10 +72,10 @@ class MarkMaker:
         # Mark heights, lowercase / case.
         self.h = {
             "acute": {"": 326, ".case": 250},
-            "circ": {"": 300, ".case": 214},
+            "circ": {"": 300 * b.sh.circumflexRise, ".case": 214},
             "breve": {"": 290, ".case": 204},
             "tilde": {"": 124, ".case": 80},
-            "hook": {"": 336, ".case": 250},
+            "hook": {"": b.sh.hookHeight, ".case": 250},
         }
         self.w = {
             "circ": {"": 650, ".case": 650},
@@ -131,8 +131,11 @@ class MarkMaker:
         return self.acute(suffix, grave=True)
 
     def circumflex(self, suffix="", notch_ratio=None):
-        h, w, t = self.h["circ"][suffix], self.w["circ"][suffix], self.t - 6
-        flat = 110 * self.mk
+        # Heavier pens fill the notch, so the mark rises, its apex widens and
+        # its legs thin: the slopes stay steep and the notch near half height.
+        sh = self.b.sh
+        h, w, t = self.h["circ"][suffix], self.w["circ"][suffix], (self.t - 6) * sh.circumflexPen
+        flat = 110 * self.mk * sh.circumflexFlat
         lo = ((-w / 2, 0), (-flat / 2, h))
         ro = ((w / 2, 0), (flat / 2, h))
         # Legs of perpendicular width t, flat apex, horizontal feet.
@@ -201,18 +204,21 @@ class MarkMaker:
             h = h + grow
         else:
             grow *= 0.5  # the capital hook keeps its height (stack budget) and a lighter pen
-        t = (t0 + grow) * (1.0 if suffix == "" else 0.92)
-        rx, ry = 184 * sx * self.mw, (142 + grow) * sy
+        t = (t0 + grow) * (1.0 if suffix == "" else 0.92) * self.b.sh.hookPen
+        rx, ry = 184 * sx * self.mw, (self.b.sh.hookBowl + grow) * sy
         yc = h - ry
         tail_w = t
-        y_tail = 44 * sc  # where the bowl hands over to the vertical tail
+        y_tail = self.b.sh.hookTail * sc  # where the bowl hands over to the vertical tail
+        # Handles of the neck, as a share of the bowl: short ones let it run
+        # down in one slope instead of folding into a ledge over the tail.
+        n = self.b.sh.hookNeck
         face = t + 26
         c = Contour((-rx, yc + 6))
         c.curve((0, h), 84, 0, k.terminal, k.outer)
         c.curve((rx, yc), 0, 270, k.outer)
-        c.cubic((rx, yc - ry * 0.6), (tail_w / 2, y_tail + ry * 0.5), (tail_w / 2, y_tail))
+        c.cubic((rx, yc - ry * 0.6 * n), (tail_w / 2, y_tail + ry * 0.5 * n), (tail_w / 2, y_tail))
         c.line((tail_w / 2, 0)).line((-tail_w / 2, 0)).line((-tail_w / 2, y_tail + 4))
-        c.cubic((-tail_w / 2, y_tail + ry * 0.62), (rx - t, yc - (ry - t) * 0.9), (rx - t, yc))
+        c.cubic((-tail_w / 2, y_tail + ry * 0.62 * n), (rx - t, yc - (ry - t) * 0.9), (rx - t, yc))
         c.curve((0, h - t + 6), 90, 180, k.inner)
         c.curve((-rx + face, yc + 6), 180, 264, k.inner, k.terminal)
         return self._place("hookabovecomb", [c.close().oriented(True)], suffix, h, 0x0309)
@@ -231,6 +237,16 @@ class MarkMaker:
         in a horizontal cut well above the x-height (cap height for .case).
         The underside rises from the shoulder at 6° and turns upright; both
         roots stay buried in the base stroke."""
+        g = Glyph("horncomb" + suffix, [0x031B] if suffix == "" else [], 0, [self.horn_contour(suffix)],
+                  note="horn: level shelf turning into an upright stub, tip cut horizontally")
+        g.anchors = {"_horn": (0, 0)}
+        return g
+
+    def horn_contour(self, suffix="", crest=None) -> Contour:
+        """``crest`` is the point, relative to the anchor, where the shelf's
+        upper edge leaves the letter, and its angle there: a stem's top corner
+        or a bowl's shoulder.  The edge then runs on from the letter's own
+        outline; without a crest it dips into the stroke."""
         k = self.b.ten
         lower = suffix == ""
         t = self.t + (4 if lower else 10)
@@ -240,12 +256,17 @@ class MarkMaker:
         x_in = reach - t
         c = Contour((-90, -48))
         c.curve((reach, 0.55 * h), 6, 90, k.outer)
+        if crest:
+            (cx, cy), slope = crest
+            shelf = cy + (x_in - r - cx) * math.tan(math.radians(slope))
+            c.line((reach, h)).line((x_in, h)).line((x_in, shelf + r))
+            c.curve((x_in - r, shelf), 270, 180 + slope, k.circle)
+            c.line((cx, cy)).line((cx, cy - 0.5 * self.b.st.archTop))
+            return c.close().oriented(True)
         c.line((reach, h)).line((x_in, h)).line((x_in, shelf + r))
         c.curve((x_in - r, shelf), 270, 180, k.circle)
         c.curve((-70, 60), 180, 205, k.inner)
-        g = Glyph("horncomb" + suffix, [0x031B] if lower else [], 0, [c.close().oriented(True)], note="horn: level shelf turning into an upright stub, tip cut horizontally")
-        g.anchors = {"_horn": (0, 0)}
-        return g
+        return c.close().oriented(True)
 
     # ------------------------------------------------------- Latin marks
     def macron(self, suffix=""):
@@ -503,12 +524,35 @@ def vietnamese_targets(bases=VIET_BASES):
     return out
 
 
+def horn_crest(b: Builder, base: Glyph):
+    """Where the horn's upper edge leaves ``base``: level from the top of a
+    straight stem, or along the bowl's own tangent ``hornCrest`` degrees past
+    its apex.  Relative to the horn anchor."""
+    ax, ay = base.anchors["horn"]
+    top = b.xh if base.name.islower() else b.cap
+    if base.name in "uU":
+        return (-90, top - ay), 0
+    slope = -b.sh.hornCrest
+    x0, y0, x1, y1 = base.contours[0].bounds()
+    q = oval_quadrants((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, b.ten.outer)[0]
+    # The quadrant runs from the right extreme (90 degrees) to the apex (180).
+    lo, hi = 0.0, 1.0
+    for _ in range(40):
+        t = (lo + hi) / 2
+        lo, hi = (t, hi) if tangent_angle(q, t) % 360 < 180 + slope else (lo, t)
+    x, y = cubic_point(q, lo)
+    return (x - ax, y - ay), slope
+
+
 def horn_base(b: Builder, base: Glyph, marks: dict, name: str, uni: int, suffix: str) -> Glyph:
     """o + horn as real contours (overlaps removed at build)."""
-    horn = marks["horncomb" + suffix]
     ax, ay = base.anchors["horn"]
-    cs = list(base.contours) + [c.translated(ax, ay) for c in horn.contours]
-    hb = [c.translated(ax, ay).bounds() for c in horn.contours][0]
+    horn = marks["horncomb" + suffix].contours[0]
+    if b.sh.hornFlush:
+        horn = MarkMaker(b).horn_contour(suffix, horn_crest(b, base))
+    horn = horn.translated(ax, ay)
+    cs = list(base.contours) + [horn]
+    hb = horn.bounds()
     rsb = 40
     width = max(base.width, hb[2] + rsb)
     g = Glyph(name, [uni], width, cs, note=f"{base.name} + horn")

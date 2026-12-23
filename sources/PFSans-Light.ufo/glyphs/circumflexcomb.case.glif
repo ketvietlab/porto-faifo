@@ -5,12 +5,12 @@
   <outline>
     <contour>
       <point x="-315.0" y="1558.0" type="line"/>
-      <point x="-126.0" y="1558.0" type="line"/>
-      <point x="0.0" y="1656.0" type="line"/>
-      <point x="126.0" y="1558.0" type="line"/>
+      <point x="-139.0" y="1558.0" type="line"/>
+      <point x="0.0" y="1672.0" type="line"/>
+      <point x="139.0" y="1558.0" type="line"/>
       <point x="315.0" y="1558.0" type="line"/>
-      <point x="43.0" y="1772.0" type="line"/>
-      <point x="-43.0" y="1772.0" type="line"/>
+      <point x="56.0" y="1772.0" type="line"/>
+      <point x="-56.0" y="1772.0" type="line"/>
     </contour>
   </outline>
   <lib>

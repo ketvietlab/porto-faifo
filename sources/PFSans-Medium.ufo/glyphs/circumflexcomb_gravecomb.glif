@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="circumflexcomb_gravecomb" format="2">
   <anchor x="0" y="1088" name="_top"/>
-  <anchor x="0" y="1994" name="top"/>
+  <anchor x="0" y="2012" name="top"/>
   <outline>
     <component base="circumflexcomb"/>
-    <component base="gravecomb" xOffset="137" yOffset="276"/>
+    <component base="gravecomb" xOffset="149" yOffset="294"/>
   </outline>
   <lib>
     <dict>

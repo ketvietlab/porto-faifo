@@ -34,7 +34,7 @@ from __future__ import annotations
 
 import math
 
-from .geometry import intersect_lines, offset_line, polygon, rect, shared_foot, stroke
+from .geometry import Contour, intersect_lines, offset_line, polygon, rect, shared_foot, stroke
 from .glyphs import Glyph
 from .system import Namespace
 from .upper import hcut_centre
@@ -160,6 +160,33 @@ class MonoMixin:
         w = self.slab["capSlab"]
         cs = list(g.contours) + [rect(cx - w / 2, 0, cx + w / 2, self.st.figureTop)]
         return self._cell("one", [0x31], cs, {}, "mono: H stem + straight flag + slab foot")
+
+    def two(self):
+        """The curved spine of 1.1, which Mono keeps for now."""
+        st, k = self.st, self.ten
+        W, adv = self.wd.figure, self.wd.tabularAdvance
+        C = self.sys.m.figureHeight
+        T = C + self.of
+        side, top = st.figureSide, st.figureTop
+        base = st.barUpper + 4
+        y_t = (0.705 - self.sh.terminalClose) * C
+        t_o, t_i = (24, y_t), (24 + side + 12, y_t)
+        apex_o, apex_i = (0.5 * W, T), (0.5 * W, T - top)
+        r_o, r_i = (W - 10, 0.7 * C), (W - 10 - side, 0.69 * C)
+        a_sp = 40.0  # spine angle above horizontal where it lands on the base
+        sw = st.figureStem * 0.84 / math.sin(math.radians(a_sp))
+        ko, ki, kt = k.outer, k.inner, k.terminal
+        c = Contour(t_o)
+        c.curve(apex_o, 76, 0, kt, ko)
+        c.curve(r_o, 0, 270, ko)
+        c.curve((sw, base), 270, 180 + a_sp, ko, 0.57)
+        c.line((W + 10, base)).line((W + 10, 0)).line((0, 0)).line((0, base))
+        c.curve(r_i, a_sp, 90, 0.57, ki)
+        c.curve(apex_i, 90, 180, ki)
+        c.curve(t_i, 180, 256, ki, kt)
+        two = c.close().oriented(True)
+        g = Glyph("two", [0x32], adv, [two], note="c-like top + one-curve spine + base at cap-bar weight")
+        return g.shifted((adv - W) / 2)
 
     def zero(self):
         g = super().zero()

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Porto Faifo Sans** redraws the shapes that looked rough at heading sizes, in every weight. Advance widths are unchanged; kerning changes only where a redrawn mark needs a different clearance.
+  - `2` has a round neck and a straight spine.
+  - `n`, `m`, `h`, `r`, and `u` have a round shoulder. `b`, `d`, `p`, `q`, and `g` lose the corners where the counter meets the stem.
+  - `s` and `S` have rounder counters.
+  - The circumflex and caron are steeper, with a deeper notch. The hook above has an open counter. The horn of `ơ`, `ư`, `Ơ`, and `Ư` runs on from the top of the letter.
+- **Porto Faifo Mono** and **Porto Faifo Symbols** are unchanged.
+
 ## 1.1.1
 
 - **Porto Faifo Sans** softens the heavy weights. Bold 700, ExtraBold 800, and Black 900 keep a round inner turn where a thick stroke used to close it into a corner: the hooks of `t`, `f`, and `g`. Bold and ExtraBold round the counters of `B`, `P`, `R`, and `Þ`, and smooth the join of the numeral `5`. ExtraBold and Black also open the lowercase `s`, shorten the wedge of `6` and `9`, and round the hook of `J`. Light 300 to SemiBold 600 keep their outlines. Advance widths and kerning are unchanged in every weight.

@@ -7,7 +7,9 @@
   - `n`, `m`, `h`, `r`, and `u` have a round shoulder. `b`, `d`, `p`, `q`, and `g` lose the corners where the counter meets the stem.
   - `s` and `S` have rounder counters.
   - The circumflex and caron are steeper, with a deeper notch. The hook above has an open counter. The horn of `ơ`, `ư`, `Ơ`, and `Ư` runs on from the top of the letter.
-- **Porto Faifo Mono** and **Porto Faifo Symbols** are unchanged.
+  - The bar of `đ` runs twice as far to the left of the stem, and further to the right, so `đ` no longer reads as `d` at text sizes. `₫` follows it. Kerning keeps the bar clear of the tilde in `đĩ`.
+- **Porto Faifo Symbols** redraws `coin-dong` and `coin-dong-fill`, which take their `₫` from Porto Faifo Sans. The other symbols are unchanged.
+- **Porto Faifo Mono** is unchanged.
 
 ## 1.1.1
 

@@ -539,6 +539,17 @@
       <key>uni1ECB</key>
       <integer>-87</integer>
     </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>icircumflex</key>
+      <integer>96</integer>
+      <key>idieresis</key>
+      <integer>65</integer>
+      <key>imacron</key>
+      <integer>15</integer>
+      <key>itilde</key>
+      <integer>78</integer>
+    </dict>
     <key>f</key>
     <dict>
       <key>gbreve</key>

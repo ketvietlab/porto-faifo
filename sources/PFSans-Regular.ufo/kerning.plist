@@ -189,6 +189,13 @@
       <key>uni1EC9</key>
       <integer>-32</integer>
     </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>icircumflex</key>
+      <integer>18</integer>
+      <key>itilde</key>
+      <integer>29</integer>
+    </dict>
     <key>public.kern1.A</key>
     <dict>
       <key>public.kern2.O</key>

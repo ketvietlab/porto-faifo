@@ -103,7 +103,7 @@ def main():
                  "Thưởng 85.740.000 ₫", "ấ ầ ẩ ẫ ậ ế ề ể ễ ệ ố ồ ổ ỗ ộ",
                  "Ģirts Ķekava", "Šťastný"]
         default_outlines = {n: outline(vf, n) for n in vf.getGlyphOrder()}
-        difficult = ("ĩ}", "Fĩ", "/Ī", "[Î", "f/", "AV", "Ty", "LT", "r.", "ẤV")
+        difficult = ("ĩ}", "Fĩ", "đĩ", "/Ī", "[Î", "f/", "AV", "Ty", "LT", "r.", "ẤV")
         default_face = Face(path, {"opsz": 16})
         baseline_gaps = {pair: pair_gap(vf, default_face, pair) for pair in difficult}
         metrics[style] = {}

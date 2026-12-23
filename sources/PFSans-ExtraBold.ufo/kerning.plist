@@ -444,6 +444,17 @@
       <key>uni1ECB</key>
       <integer>-85</integer>
     </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>icircumflex</key>
+      <integer>86</integer>
+      <key>idieresis</key>
+      <integer>48</integer>
+      <key>imacron</key>
+      <integer>8</integer>
+      <key>itilde</key>
+      <integer>68</integer>
+    </dict>
     <key>public.kern1.A</key>
     <dict>
       <key>public.kern2.O</key>

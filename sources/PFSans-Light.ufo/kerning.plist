@@ -189,6 +189,11 @@
       <key>uni1EC9</key>
       <integer>-34</integer>
     </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>itilde</key>
+      <integer>11</integer>
+    </dict>
     <key>public.kern1.A</key>
     <dict>
       <key>public.kern2.O</key>

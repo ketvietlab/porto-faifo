@@ -45,10 +45,10 @@
       <point x="924.0" y="1520.0" type="line"/>
     </contour>
     <contour>
-      <point x="774.0" y="1257.0" type="line"/>
-      <point x="1176.0" y="1257.0" type="line"/>
-      <point x="1176.0" y="1411.0" type="line"/>
-      <point x="774.0" y="1411.0" type="line"/>
+      <point x="614.0" y="1257.0" type="line"/>
+      <point x="1216.0" y="1257.0" type="line"/>
+      <point x="1216.0" y="1411.0" type="line"/>
+      <point x="614.0" y="1411.0" type="line"/>
     </contour>
   </outline>
   <lib>

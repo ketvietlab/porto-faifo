@@ -299,6 +299,15 @@
       <key>uni1ECB</key>
       <integer>-86</integer>
     </dict>
+    <key>dcroat</key>
+    <dict>
+      <key>icircumflex</key>
+      <integer>75</integer>
+      <key>idieresis</key>
+      <integer>26</integer>
+      <key>itilde</key>
+      <integer>58</integer>
+    </dict>
     <key>public.kern1.A</key>
     <dict>
       <key>public.kern2.O</key>

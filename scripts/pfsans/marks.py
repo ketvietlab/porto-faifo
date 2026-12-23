@@ -565,7 +565,9 @@ def dcroat(b: Builder, d: Glyph) -> Glyph:
     stem_r = d.width - b.sp.lowerStraight
     stem_l = stem_r - st.stemLower
     yc = (b.xh + b.asc) / 2 + 30
-    bar = rect(stem_l - 150, yc - st.barLower / 2, stem_r + 70, yc + st.barLower / 2)
+    # The bar has to show past the stem at text sizes, or đ reads as d.
+    half = st.barLower * b.sh.dBarPen / 2
+    bar = rect(stem_l - b.sh.dBarLeft, yc - half, stem_r + b.sh.dBarRight, yc + half)
     g = Glyph("dcroat", [0x0111], d.width + 40, list(d.contours) + [bar], note="d + bar at ascender midpoint")
     g.anchors = dict(d.anchors)
     return g

@@ -11,7 +11,7 @@ Typefaces and symbols by Két Việt for user interfaces, with full Vietnamese s
 | Family | Contents | Download |
 | --- | --- | --- |
 | **Porto Faifo Sans** | Light 300, Regular 400, Medium 500, SemiBold 600, Bold 700, ExtraBold 800, Black 900; an optical-size (`opsz`) font per weight; a variable font (`wght` 300–900, `opsz` 8–72) | `PFSans-<version>.zip` |
-| **Porto Faifo Mono** | Regular 400, Medium 500; every glyph 0.576 em wide | `PFMono-<version>.zip` |
+| **Porto Faifo Mono** | Regular 400, Medium 500, Bold 700; every glyph 0.576 em wide | `PFMono-<version>.zip` |
 | **Porto Faifo Symbols** | 322 SVG symbols (449 drawings with the filled variants), 14, 16, 20 and 24 px, four weights | `PFSymbols-<version>.zip` |
 
 Both type families cover Google Fonts Latin Core, Latin Plus, Vietnamese and ₫.
@@ -49,7 +49,7 @@ Open `http://127.0.0.1:8000/specimen/` to inspect outlines and compare all seven
 ## Google Fonts export
 
 Build Sans and Mono with `sh sources/build.sh`, then run `.venv/bin/python scripts/export_google_fonts.py`.
-The export stages `fonts/variable/PortoFaifoSans[opsz,wght].ttf` and the two
+The export stages `fonts/variable/PortoFaifoSans[opsz,wght].ttf` and the three
 `PortoFaifoMono-*.ttf` files from `fonts/mono/ttf/` under
 `build/googlefonts/ofl/`. Run `fontspector -p googlefonts` with the TTF files and
 `OFL.txt` from each family directory.

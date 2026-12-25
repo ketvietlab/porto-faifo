@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="one.dnom" format="2">
+  <advance width="1180"/>
+  <outline>
+    <contour>
+      <point x="539.0" y="0.0" type="line"/>
+      <point x="732.0" y="0.0" type="line"/>
+      <point x="732.0" y="772.0" type="line"/>
+      <point x="539.0" y="772.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="539.0" y="772.0" type="line"/>
+      <point x="359.0" y="647.0" type="line"/>
+      <point x="359.0" y="454.0" type="line"/>
+      <point x="636.0" y="646.0" type="line"/>
+      <point x="636.0" y="772.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="450.0" y="0.0" type="line"/>
+      <point x="821.0" y="0.0" type="line"/>
+      <point x="821.0" y="154.0" type="line"/>
+      <point x="450.0" y="154.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>one x0.53, stroke x superiorWeight, on the baseline (frac)</string>
+    </dict>
+  </lib>
+</glyph>

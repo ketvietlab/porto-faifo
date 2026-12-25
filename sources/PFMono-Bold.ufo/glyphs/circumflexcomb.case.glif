@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="circumflexcomb.case" format="2">
+  <anchor x="0" y="1456" name="_top"/>
+  <anchor x="0" y="1838" name="top"/>
+  <outline>
+    <contour>
+      <point x="-344.0" y="1545.0" type="line"/>
+      <point x="-69.0" y="1545.0" type="line"/>
+      <point x="0.0" y="1605.0" type="line"/>
+      <point x="69.0" y="1545.0" type="line"/>
+      <point x="344.0" y="1545.0" type="line"/>
+      <point x="96.0" y="1759.0" type="line"/>
+      <point x="-96.0" y="1759.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>Vietnamese mark, markStroke pen</string>
+    </dict>
+  </lib>
+</glyph>

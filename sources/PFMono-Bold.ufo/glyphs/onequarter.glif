@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="onequarter" format="2">
+  <advance width="1180"/>
+  <unicode hex="00BC"/>
+  <outline>
+    <contour>
+      <point x="230.0" y="684.0" type="line"/>
+      <point x="423.0" y="684.0" type="line"/>
+      <point x="423.0" y="1456.0" type="line"/>
+      <point x="230.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="230.0" y="1456.0" type="line"/>
+      <point x="50.0" y="1331.0" type="line"/>
+      <point x="50.0" y="1139.0" type="line"/>
+      <point x="327.0" y="1331.0" type="line"/>
+      <point x="327.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="141.0" y="684.0" type="line"/>
+      <point x="512.0" y="684.0" type="line"/>
+      <point x="512.0" y="838.0" type="line"/>
+      <point x="141.0" y="838.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="85.0" y="0.0" type="line"/>
+      <point x="263.0" y="0.0" type="line"/>
+      <point x="1020.0" y="1456.0" type="line"/>
+      <point x="842.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="925.0" y="0.0" type="line"/>
+      <point x="1118.0" y="0.0" type="line"/>
+      <point x="1118.0" y="772.0" type="line"/>
+      <point x="925.0" y="772.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="592.0" y="166.0" type="line"/>
+      <point x="1130.0" y="166.0" type="line"/>
+      <point x="1130.0" y="306.0" type="line"/>
+      <point x="592.0" y="306.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="592.0" y="306.0" type="line"/>
+      <point x="744.0" y="306.0" type="line"/>
+      <point x="925.0" y="559.0" type="line"/>
+      <point x="925.0" y="772.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>mono: one.numr / four.dnom staggered in one cell (x1.00)</string>
+    </dict>
+  </lib>
+</glyph>

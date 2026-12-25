@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="asterisk" format="2">
+  <advance width="1180"/>
+  <unicode hex="002A"/>
+  <outline>
+    <contour>
+      <point x="506.0" y="1092.0" type="line"/>
+      <point x="674.0" y="1092.0" type="line"/>
+      <point x="674.0" y="1456.0" type="line"/>
+      <point x="506.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="674.0" y="1092.0" type="line"/>
+      <point x="506.0" y="1092.0" type="line"/>
+      <point x="506.0" y="728.0" type="line"/>
+      <point x="674.0" y="728.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="548.0" y="1165.0" type="line"/>
+      <point x="632.0" y="1019.0" type="line"/>
+      <point x="905.0" y="1177.0" type="line"/>
+      <point x="905.0" y="1371.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="548.0" y="1019.0" type="line"/>
+      <point x="632.0" y="1165.0" type="line"/>
+      <point x="275.0" y="1371.0" type="line"/>
+      <point x="275.0" y="1177.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="632.0" y="1019.0" type="line"/>
+      <point x="548.0" y="1165.0" type="line"/>
+      <point x="275.0" y="1007.0" type="line"/>
+      <point x="275.0" y="813.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="632.0" y="1165.0" type="line"/>
+      <point x="548.0" y="1019.0" type="line"/>
+      <point x="905.0" y="813.0" type="line"/>
+      <point x="905.0" y="1007.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>six spokes; vertical ones cut horizontally, slanted ones vertically</string>
+    </dict>
+  </lib>
+</glyph>

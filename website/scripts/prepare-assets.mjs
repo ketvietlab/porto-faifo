@@ -12,6 +12,7 @@ const files = {
   'fonts/variable/PortoFaifoSans[opsz,wght].woff2': 'PortoFaifoSans[opsz,wght].woff2',
   'fonts/mono/woff2/PortoFaifoMono-Regular.woff2': 'PortoFaifoMono-Regular.woff2',
   'fonts/mono/woff2/PortoFaifoMono-Medium.woff2': 'PortoFaifoMono-Medium.woff2',
+  'fonts/mono/woff2/PortoFaifoMono-Bold.woff2': 'PortoFaifoMono-Bold.woff2',
   'symbols/sprites/pf-symbols-24-regular.svg': 'porto-faifo-symbols.svg',
   'OFL.txt': 'OFL.txt',
 }

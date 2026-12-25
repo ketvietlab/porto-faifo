@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Porto Faifo Mono** adds Bold 700, for the bold text of code editors and terminals. It keeps the 0.576 em advance of Regular and Medium, and `&`, `%`, `‰`, `æ`, the small figures, and the currency signs are drawn lighter so their counters stay open.
+- **Porto Faifo Mono** takes the shapes Porto Faifo Sans was given in 1.1.2, in every weight: the straight spine of `2`, the round shoulders of `n`, `m`, `h`, `r`, and `u`, the joins of `b`, `d`, `p`, `q`, and `g`, the counters of `s` and `S`, the circumflex, caron, hook above, and horn, and the longer bar of `đ` and `₫`. Advance widths are unchanged.
+
 ## 1.1.2
 
 - **Porto Faifo Sans** redraws the shapes that looked rough at heading sizes, in every weight. Advance widths are unchanged; kerning changes only where a redrawn mark needs a different clearance.

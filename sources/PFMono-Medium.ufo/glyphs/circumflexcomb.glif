@@ -2,16 +2,16 @@
 <glyph name="circumflexcomb" format="2">
   <unicode hex="0302"/>
   <anchor x="0" y="1088" name="_top"/>
-  <anchor x="0" y="1682" name="top"/>
+  <anchor x="0" y="1700" name="top"/>
   <outline>
     <contour>
       <point x="-336.0" y="1240.0" type="line"/>
-      <point x="-112.0" y="1240.0" type="line"/>
-      <point x="0.0" y="1361.0" type="line"/>
-      <point x="112.0" y="1240.0" type="line"/>
+      <point x="-135.0" y="1240.0" type="line"/>
+      <point x="0.0" y="1407.0" type="line"/>
+      <point x="135.0" y="1240.0" type="line"/>
       <point x="336.0" y="1240.0" type="line"/>
-      <point x="60.0" y="1540.0" type="line"/>
-      <point x="-60.0" y="1540.0" type="line"/>
+      <point x="78.0" y="1558.0" type="line"/>
+      <point x="-78.0" y="1558.0" type="line"/>
     </contour>
   </outline>
   <lib>

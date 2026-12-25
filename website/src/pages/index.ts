@@ -26,7 +26,7 @@ const cards = [
     note: 'Fixed-width typeface',
     title: 'Porto Faifo Mono',
     description: 'For code, figures and places where every character needs the same amount of room.',
-    details: '400 & 500 weights · 0.576 em advance',
+    details: '400, 500 & 700 weights · 0.576 em advance',
     preview: html`<span class="card-glyph mono-glyph" aria-hidden="true"><span>i</span><span>W</span></span>`,
   },
   {

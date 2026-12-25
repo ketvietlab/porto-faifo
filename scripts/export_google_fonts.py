@@ -13,7 +13,7 @@ def main() -> None:
         },
         "portofaifomono": {
             f"PortoFaifoMono-{style}.ttf": f"fonts/mono/ttf/PortoFaifoMono-{style}.ttf"
-            for style in ("Regular", "Medium")
+            for style in ("Regular", "Medium", "Bold")
         },
     }
     for family, fonts in families.items():

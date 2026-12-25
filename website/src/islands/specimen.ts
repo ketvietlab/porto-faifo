@@ -9,7 +9,7 @@ const samples = [
   { name: 'Numbers', lang: 'en', text: '0123456789\n₫ 1.250.000  /  09:41' },
 ]
 
-const monoWeights = sansWeights.filter(({ value }) => value === 400 || value === 500)
+const monoWeights = sansWeights.filter(({ value }) => value === 400 || value === 500 || value === 700)
 
 const specimen: IslandFactory<{ initialFamily?: 'sans' | 'mono' }> = ({ initialFamily = 'sans' }) => {
   const ready = signal(false)

@@ -1,9 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.3.0
 
 - **Porto Faifo Mono** adds Bold 700, for the bold text of code editors and terminals. It keeps the 0.576 em advance of Regular and Medium, and `&`, `%`, `‰`, `æ`, the small figures, and the currency signs are drawn lighter so their counters stay open.
-- **Porto Faifo Mono** takes the shapes Porto Faifo Sans was given in 1.1.2, in every weight: the straight spine of `2`, the round shoulders of `n`, `m`, `h`, `r`, and `u`, the joins of `b`, `d`, `p`, `q`, and `g`, the counters of `s` and `S`, the circumflex, caron, hook above, and horn, and the longer bar of `đ` and `₫`. Advance widths are unchanged.
+- **Porto Faifo Mono** takes the shapes Porto Faifo Sans was given in 1.1.2, in every weight: the straight spine of `2`, the round shoulders of `n`, `m`, `h`, `r`, and `u`, the joins of `b`, `d`, `p`, `q`, and `g`, the counters of `s` and `S`, the circumflex, caron, hook above, and horn, and the longer bar of `đ` and `₫`. Advance widths are unchanged. The Windows descent of Regular and Medium goes from 551 to 581 to match Bold.
+- **Porto Faifo Sans** and **Porto Faifo Symbols** keep their outlines and metrics.
+- **All fonts** report font version 1.300.
+
+| Package | Contents |
+| --- | --- |
+| `PFSans-1.3.0.zip` | OTF, TTF, WOFF2, Optical, and variable fonts |
+| `PFMono-1.3.0.zip` | OTF, TTF, and WOFF2 |
+| `PFSymbols-1.3.0.zip` | SVG files, sprites, manifest, and preview page |
+| `SHA256SUMS.txt` | Checksums for the three ZIP files |
+
+Licence: SIL Open Font License 1.1.
 
 ## 1.1.2
 

@@ -1,4 +1,4 @@
-"""Build Porto Faifo Mono Regular and Medium.
+"""Build Porto Faifo Mono Regular, Medium and Bold.
 
     .venv/bin/python scripts/build_mono.py
 
@@ -30,7 +30,8 @@ from build import SOURCE_DATE_EPOCH, VENV_BIN, fix_metrics, run, set_script_meta
 from pfsans import master  # noqa: E402
 from pfsans.system import ROOT, load  # noqa: E402
 
-STYLES = ("Regular", "Medium")
+STYLES = ("Regular", "Medium", "Bold")
+PANOSE_WEIGHT = {"Bold": 8}  # the others are 5, book
 
 
 def source(STYLE: str) -> Path:
@@ -41,7 +42,7 @@ def source(STYLE: str) -> Path:
     info = font.info
     info.postscriptIsFixedPitch = True
     info.postscriptUnderlineThickness = system.raw["mono"]["underlineThickness"]
-    info.openTypeOS2Panose = [2, 11, 5, 9, 0, 0, 0, 0, 0, 0]  # Latin text, sans, book, monospaced
+    info.openTypeOS2Panose = [2, 11, PANOSE_WEIGHT.get(STYLE, 5), 9, 0, 0, 0, 0, 0, 0]  # Latin text, sans, weight, monospaced
     info.openTypeNameDescription = ("Porto Faifo Mono: the Porto Faifo Sans pen on a fixed 0.576 em cell, for code and "
                                     "tabular text in Vietnamese interfaces.")
     font.save(src, overwrite=True)

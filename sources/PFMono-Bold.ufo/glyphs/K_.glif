@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="K" format="2">
+  <advance width="1180"/>
+  <unicode hex="004B"/>
+  <anchor x="590" y="0" name="bottom"/>
+  <anchor x="590" y="1456" name="top"/>
+  <outline>
+    <contour>
+      <point x="85.0" y="0.0" type="line"/>
+      <point x="373.0" y="0.0" type="line"/>
+      <point x="373.0" y="1456.0" type="line"/>
+      <point x="85.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="220.0" y="495.0" type="line"/>
+      <point x="411.0" y="379.0" type="line"/>
+      <point x="1065.0" y="1456.0" type="line"/>
+      <point x="803.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="682.0" y="913.0" type="line"/>
+      <point x="469.0" y="817.0" type="line"/>
+      <point x="838.0" y="0.0" type="line"/>
+      <point x="1095.0" y="0.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>mono: lighter arm and leg rooted on the stem's right half</string>
+    </dict>
+  </lib>
+</glyph>

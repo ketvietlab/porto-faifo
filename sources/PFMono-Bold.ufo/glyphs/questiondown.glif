@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="questiondown" format="2">
+  <advance width="1180"/>
+  <unicode hex="00BF"/>
+  <outline>
+    <contour>
+      <point x="1000.0" y="80.0" type="curve"/>
+      <point x="705.0" y="80.0" type="line"/>
+      <point x="665.0" y="-79.0"/>
+      <point x="620.0" y="-176.0"/>
+      <point x="590.0" y="-176.0" type="curve" smooth="yes"/>
+      <point x="506.0" y="-176.0"/>
+      <point x="445.0" y="-92.0"/>
+      <point x="445.0" y="25.0" type="curve" smooth="yes"/>
+      <point x="445.0" y="71.0"/>
+      <point x="722.0" y="90.0"/>
+      <point x="722.0" y="404.0" type="curve" smooth="yes"/>
+      <point x="722.0" y="637.0" type="line"/>
+      <point x="458.0" y="637.0" type="line"/>
+      <point x="458.0" y="404.0" type="line" smooth="yes"/>
+      <point x="458.0" y="338.0"/>
+      <point x="180.0" y="319.0"/>
+      <point x="180.0" y="25.0" type="curve" smooth="yes"/>
+      <point x="180.0" y="-223.0"/>
+      <point x="348.0" y="-396.0"/>
+      <point x="590.0" y="-396.0" type="curve" smooth="yes"/>
+      <point x="762.0" y="-396.0"/>
+      <point x="926.0" y="-215.0"/>
+    </contour>
+    <contour>
+      <point x="438.0" y="936.0" type="curve" smooth="yes"/>
+      <point x="438.0" y="852.0"/>
+      <point x="506.0" y="784.0"/>
+      <point x="590.0" y="784.0" type="curve" smooth="yes"/>
+      <point x="674.0" y="784.0"/>
+      <point x="742.0" y="852.0"/>
+      <point x="742.0" y="936.0" type="curve" smooth="yes"/>
+      <point x="742.0" y="1020.0"/>
+      <point x="674.0" y="1088.0"/>
+      <point x="590.0" y="1088.0" type="curve" smooth="yes"/>
+      <point x="506.0" y="1088.0"/>
+      <point x="438.0" y="1020.0"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>? rotated about x-height / 2</string>
+    </dict>
+  </lib>
+</glyph>

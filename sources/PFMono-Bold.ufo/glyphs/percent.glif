@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="percent" format="2">
+  <advance width="1180"/>
+  <unicode hex="0025"/>
+  <outline>
+    <contour>
+      <point x="466.0" y="1161.0" type="curve" smooth="yes"/>
+      <point x="466.0" y="1344.0"/>
+      <point x="379.0" y="1470.0"/>
+      <point x="253.0" y="1470.0" type="curve" smooth="yes"/>
+      <point x="127.0" y="1470.0"/>
+      <point x="40.0" y="1344.0"/>
+      <point x="40.0" y="1161.0" type="curve" smooth="yes"/>
+      <point x="40.0" y="979.0"/>
+      <point x="127.0" y="852.0"/>
+      <point x="253.0" y="852.0" type="curve" smooth="yes"/>
+      <point x="379.0" y="852.0"/>
+      <point x="466.0" y="979.0"/>
+    </contour>
+    <contour>
+      <point x="283.0" y="1161.0" type="curve" smooth="yes"/>
+      <point x="283.0" y="1075.0"/>
+      <point x="271.0" y="1013.0"/>
+      <point x="253.0" y="1013.0" type="curve" smooth="yes"/>
+      <point x="235.0" y="1013.0"/>
+      <point x="222.0" y="1075.0"/>
+      <point x="222.0" y="1161.0" type="curve" smooth="yes"/>
+      <point x="222.0" y="1247.0"/>
+      <point x="235.0" y="1310.0"/>
+      <point x="253.0" y="1310.0" type="curve" smooth="yes"/>
+      <point x="271.0" y="1310.0"/>
+      <point x="283.0" y="1247.0"/>
+    </contour>
+    <contour>
+      <point x="1140.0" y="295.0" type="curve" smooth="yes"/>
+      <point x="1140.0" y="477.0"/>
+      <point x="1053.0" y="604.0"/>
+      <point x="927.0" y="604.0" type="curve" smooth="yes"/>
+      <point x="801.0" y="604.0"/>
+      <point x="714.0" y="477.0"/>
+      <point x="714.0" y="295.0" type="curve" smooth="yes"/>
+      <point x="714.0" y="112.0"/>
+      <point x="801.0" y="-14.0"/>
+      <point x="927.0" y="-14.0" type="curve" smooth="yes"/>
+      <point x="1053.0" y="-14.0"/>
+      <point x="1140.0" y="112.0"/>
+    </contour>
+    <contour>
+      <point x="958.0" y="295.0" type="curve" smooth="yes"/>
+      <point x="958.0" y="209.0"/>
+      <point x="945.0" y="146.0"/>
+      <point x="927.0" y="146.0" type="curve" smooth="yes"/>
+      <point x="909.0" y="146.0"/>
+      <point x="897.0" y="209.0"/>
+      <point x="897.0" y="295.0" type="curve" smooth="yes"/>
+      <point x="897.0" y="381.0"/>
+      <point x="909.0" y="443.0"/>
+      <point x="927.0" y="443.0" type="curve" smooth="yes"/>
+      <point x="945.0" y="443.0"/>
+      <point x="958.0" y="381.0"/>
+    </contour>
+    <contour>
+      <point x="304.0" y="0.0" type="line"/>
+      <point x="451.0" y="0.0" type="line"/>
+      <point x="876.0" y="1456.0" type="line"/>
+      <point x="729.0" y="1456.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>two small rings + slash</string>
+    </dict>
+  </lib>
+</glyph>

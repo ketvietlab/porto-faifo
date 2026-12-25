@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="E" format="2">
+  <advance width="1180"/>
+  <unicode hex="0045"/>
+  <anchor x="645" y="0" name="bottom"/>
+  <anchor x="967" y="0" name="ogonek"/>
+  <anchor x="645" y="1456" name="top"/>
+  <outline>
+    <contour>
+      <point x="207.0" y="0.0" type="line"/>
+      <point x="495.0" y="0.0" type="line"/>
+      <point x="495.0" y="1456.0" type="line"/>
+      <point x="207.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="485.0" y="1219.0" type="line"/>
+      <point x="1007.0" y="1219.0" type="line"/>
+      <point x="1007.0" y="1456.0" type="line"/>
+      <point x="485.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="485.0" y="627.0" type="line"/>
+      <point x="943.0" y="627.0" type="line"/>
+      <point x="943.0" y="858.0" type="line"/>
+      <point x="485.0" y="858.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="485.0" y="0.0" type="line"/>
+      <point x="1023.0" y="0.0" type="line"/>
+      <point x="1023.0" y="243.0" type="line"/>
+      <point x="485.0" y="243.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>H stem + H bar height; arms open</string>
+    </dict>
+  </lib>
+</glyph>

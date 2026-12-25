@@ -107,9 +107,10 @@ def package(version: str) -> list[Path]:
     mono = dict(ofl)
     for folder, ext in (("OTF", "otf"), ("TTF", "ttf"), ("WOFF2", "woff2")):
         mono |= tree(fonts / "mono" / ext, folder, f"{mono_stem}-*.{ext}")
+    mono_weights = len(load(mono=True).raw["mono"]["pens"])
     # 3 static formats and the optical TTF/WOFF2 per weight, plus the variable pair.
     assert len(sans) == 1 + 5 * weights + 2, f"Sans: {len(sans)} files"
-    assert len(mono) == 1 + 3 * 2, f"Mono: {len(mono)} files"
+    assert len(mono) == 1 + 3 * mono_weights, f"Mono: {len(mono)} files"
 
     symbols = dict(ofl)
     for name in ("manifest.json", "preview.html"):

@@ -40,7 +40,7 @@ const products = {
     demoTitle: 'Columns that line up.',
     demoDescription: 'Switch this plain-text order report between Mono and Sans to see what fixed-width characters do for columns.',
     facts: [
-      ['Weights', '400 & 500'],
+      ['Weights', '400, 500 & 700'],
       ['Advance', '0.576 em'],
       ['Coverage', 'Latin + Vietnamese'],
     ],

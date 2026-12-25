@@ -33,8 +33,9 @@ Two steps, both driven by ``design-system.json`` ``mono``:
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
 
-from .geometry import Contour, intersect_lines, offset_line, polygon, rect, shared_foot, stroke
+from .geometry import intersect_lines, offset_line, polygon, rect, shared_foot, stroke
 from .glyphs import Glyph
 from .system import Namespace
 from .upper import hcut_centre
@@ -48,6 +49,22 @@ class MonoMixin:
     @property
     def slab(self):
         return self.sys.raw["mono"]["slab"]
+
+    def _relief(self, name) -> float:
+        """The stroke factor this style gives a crowded glyph, 1 if none."""
+        return self.sys.raw["mono"]["styles"].get(self.sys.master, {}).get("relief", {}).get(name, 1.0)
+
+    @contextmanager
+    def _relieved(self, name):
+        """Every stroke x ``_relief(name)``, including the ones a recipe
+        derives from the stem ratio ``wk``."""
+        factor, wk = self._relief(name), self.wk
+        self.wk = wk * factor
+        try:
+            with self._drawn_at(factor):
+                yield
+        finally:
+            self.wk = wk
 
     def _cell(self, name, unis, cs, anchors, note) -> Glyph:
         """A glyph drawn here, centred on its outline in the cell."""
@@ -161,33 +178,6 @@ class MonoMixin:
         cs = list(g.contours) + [rect(cx - w / 2, 0, cx + w / 2, self.st.figureTop)]
         return self._cell("one", [0x31], cs, {}, "mono: H stem + straight flag + slab foot")
 
-    def two(self):
-        """The curved spine of 1.1, which Mono keeps for now."""
-        st, k = self.st, self.ten
-        W, adv = self.wd.figure, self.wd.tabularAdvance
-        C = self.sys.m.figureHeight
-        T = C + self.of
-        side, top = st.figureSide, st.figureTop
-        base = st.barUpper + 4
-        y_t = (0.705 - self.sh.terminalClose) * C
-        t_o, t_i = (24, y_t), (24 + side + 12, y_t)
-        apex_o, apex_i = (0.5 * W, T), (0.5 * W, T - top)
-        r_o, r_i = (W - 10, 0.7 * C), (W - 10 - side, 0.69 * C)
-        a_sp = 40.0  # spine angle above horizontal where it lands on the base
-        sw = st.figureStem * 0.84 / math.sin(math.radians(a_sp))
-        ko, ki, kt = k.outer, k.inner, k.terminal
-        c = Contour(t_o)
-        c.curve(apex_o, 76, 0, kt, ko)
-        c.curve(r_o, 0, 270, ko)
-        c.curve((sw, base), 270, 180 + a_sp, ko, 0.57)
-        c.line((W + 10, base)).line((W + 10, 0)).line((0, 0)).line((0, base))
-        c.curve(r_i, a_sp, 90, 0.57, ki)
-        c.curve(apex_i, 90, 180, ki)
-        c.curve(t_i, 180, 256, ki, kt)
-        two = c.close().oriented(True)
-        g = Glyph("two", [0x32], adv, [two], note="c-like top + one-curve spine + base at cap-bar weight")
-        return g.shifted((adv - W) / 2)
-
     def zero(self):
         g = super().zero()
         st, W, C = self.st, self.wd.figure, self.sys.m.figureHeight
@@ -252,7 +242,24 @@ class MonoMixin:
         return self._lighter("Y", LIGHTER["Y"])
 
     def percent(self):
-        return self._lighter("percent", LIGHTER["percent"])
+        with self._relieved("percent"):
+            return self._lighter("percent", LIGHTER["percent"])
+
+    def ampersand(self):
+        with self._relieved("ampersand"):
+            return super().ampersand()
+
+    def cent(self):
+        with self._relieved("cent"):
+            return super().cent()
+
+    def trademark(self):
+        with self._relieved("trademark"):
+            return super().trademark()
+
+    @property
+    def _currency_strokes(self):
+        return super()._currency_strokes * self._relief("currency")
 
     def numbersign(self):
         C = self.cap
@@ -329,27 +336,27 @@ class MonoMixin:
     # lighter pen, rather than squeezed: squeezing thins the uprights and
     # fills the counters.
     def AE(self):
-        with self._drawn_at(0.88, E=500):
+        with self._relieved("AE"), self._drawn_at(0.88, E=500):
             return super().AE()
 
     def OE(self):
-        with self._drawn_at(0.88, E=500):
+        with self._relieved("OE"), self._drawn_at(0.88, E=500):
             return super().OE()
 
     def ae(self):
-        with self._drawn_at(0.86, a=560, e=600):
+        with self._relieved("ae"), self._drawn_at(0.86, a=560, e=600):
             return super().ae()
 
     def oe(self):
-        with self._drawn_at(0.86, o=600, e=600):
+        with self._relieved("oe"), self._drawn_at(0.86, o=600, e=600):
             return super().oe()
 
     def rupee(self):
-        with self._drawn_at(0.86, R=600, s=520):
+        with self._relieved("rupee"), self._drawn_at(0.86, R=600, s=520):
             return super().rupee()
 
     def numero(self):
-        with self._drawn_at(0.88, N=540):
+        with self._relieved("numero"), self._drawn_at(0.88, N=540):
             return super().numero()
 
     def _vulgar(self, name, uni, num, den):
@@ -382,7 +389,7 @@ class MonoMixin:
         return Glyph(name, [uni], self.adv, cs, note=f"mono: {num}.numr / {den}.dnom staggered in one cell (x{s:.2f})")
 
     def perthousand(self):
-        with self._drawn_at(1.0, percent=680, percentRing=228, percentRingHeight=460):
+        with self._relieved("perthousand"), self._drawn_at(1.0, percent=680, percentRing=228, percentRingHeight=460):
             return super().perthousand()
 
 

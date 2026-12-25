@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="x" format="2">
+  <advance width="1180"/>
+  <unicode hex="0078"/>
+  <anchor x="590" y="0" name="bottom"/>
+  <anchor x="590" y="1088" name="top"/>
+  <outline>
+    <contour>
+      <point x="82.0" y="0.0" type="line"/>
+      <point x="384.0" y="0.0" type="line"/>
+      <point x="1072.0" y="1088.0" type="line"/>
+      <point x="769.0" y="1088.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="808.0" y="0.0" type="line"/>
+      <point x="1098.0" y="0.0" type="line"/>
+      <point x="399.0" y="1088.0" type="line"/>
+      <point x="108.0" y="1088.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>X at x-height</string>
+    </dict>
+  </lib>
+</glyph>

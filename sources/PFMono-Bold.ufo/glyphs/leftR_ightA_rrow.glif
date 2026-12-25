@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="leftRightArrow" format="2">
+  <advance width="1180"/>
+  <unicode hex="2194"/>
+  <outline>
+    <contour>
+      <point x="731.0" y="877.0" type="line"/>
+      <point x="1047.0" y="562.0" type="line"/>
+      <point x="1140.0" y="655.0" type="line"/>
+      <point x="825.0" y="970.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="731.0" y="434.0" type="line"/>
+      <point x="825.0" y="340.0" type="line"/>
+      <point x="1051.0" y="566.0" type="line"/>
+      <point x="957.0" y="660.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="449.0" y="434.0" type="line"/>
+      <point x="133.0" y="749.0" type="line"/>
+      <point x="40.0" y="655.0" type="line"/>
+      <point x="355.0" y="340.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="449.0" y="877.0" type="line"/>
+      <point x="355.0" y="970.0" type="line"/>
+      <point x="129.0" y="744.0" type="line"/>
+      <point x="223.0" y="651.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="133.0" y="589.0" type="line"/>
+      <point x="1047.0" y="589.0" type="line"/>
+      <point x="1047.0" y="721.0" type="line"/>
+      <point x="133.0" y="721.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>→ with a head at both ends, 1.2 cap long</string>
+    </dict>
+  </lib>
+</glyph>

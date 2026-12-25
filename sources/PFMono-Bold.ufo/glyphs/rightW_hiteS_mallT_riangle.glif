@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rightWhiteSmallTriangle" format="2">
+  <advance width="1180"/>
+  <unicode hex="25B9"/>
+  <outline>
+    <contour>
+      <point x="304.0" y="829.0" type="line"/>
+      <point x="304.0" y="193.0" type="line"/>
+      <point x="876.0" y="511.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="419.0" y="633.0" type="line"/>
+      <point x="638.0" y="511.0" type="line"/>
+      <point x="419.0" y="390.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>triangle 1.0 x 0.9 cap, pointing right, x0.44 on the bullet, outlined</string>
+    </dict>
+  </lib>
+</glyph>

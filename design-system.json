@@ -3,7 +3,7 @@
     "brandName": "Porto Faifo Sans",
     "familyName": "Porto Faifo Sans",
     "sourceFamily": "PFSans",
-    "version": "1.102",
+    "version": "1.300",
     "phase": "Release 1.1: seven weights, revised Black outlines and expanded Latin coverage",
     "vendorID": "KETV",
     "designer": "Két Việt",
@@ -704,7 +704,7 @@
     "familyName": "Porto Faifo Mono",
     "sourceFamily": "PFMono",
     "brandName": "Porto Faifo Mono",
-    "version": "1.102",
+    "version": "1.300",
     "advance": 1180,
     "underlineThickness": 114,
     "minSidebearing": 40,
@@ -718,27 +718,17 @@
       "at": 1060, "ampersand": 1030, "percent": 1080, "percentRing": 330, "percentRingHeight": 560, "infinity": 1080,
       "AEleg": 520, "OEbowl": 700
     },
-    "pens": {"Regular": 406, "Medium": 470},
-    "penComment": "Each Mono style is drawn with its own pen, a weight interpolated between the masters, and named by its weight class. Regular (400) uses the wght 406 pen: a code line inks 34.4 per unit width at equal x-height, about JetBrains Mono Regular (33.3), under Porto Faifo Sans UI text (41.1). Medium (500) uses the wght 470 pen: 37.8 before the join fixes, about JetBrains and SF Mono Medium (36.0).",
-    "shapes": {
-      "comment": "Mono keeps the shapes of 1.1.1: the display redraw of the Sans (curveBalance and the values below) has not been tried on a fixed cell.",
-      "curveBalance": 0,
-      "bowlCrotch": 0.585,
-      "bowlCrotchAngle": 82,
-      "sCounterEnd": 0,
-      "sCounterRun": 0,
-      "circumflexRise": 1.0,
-      "circumflexFlat": 1.0,
-      "circumflexPen": 1.0,
-      "hookHeight": 336,
-      "hookBowl": 142,
-      "hookPen": 1.0,
-      "hookTail": 44,
-      "hookNeck": 1.0,
-      "hornFlush": 0,
-      "dBarLeft": 150,
-      "dBarRight": 70,
-      "dBarPen": 1.0
+    "pens": {"Regular": 406, "Medium": 470, "Bold": 640},
+    "penComment": "Each Mono style is drawn with its own pen, a weight interpolated between the masters, and named by its weight class. Regular (400) uses the wght 406 pen: a code line inks 34.4 per unit width at equal x-height, about JetBrains Mono Regular (33.3), under Porto Faifo Sans UI text (41.1). Medium (500) uses the wght 470 pen: 37.8 before the join fixes, about JetBrains and SF Mono Medium (36.0). Bold (700) uses the wght 640 pen: at the full Bold pen the counters of a cell start to close.",
+    "styles": {
+      "comment": "Values one style changes. shapes go over the shapes of its pen, which are those of the Sans; relief multiplies the strokes of glyphs that put two letters, small rings or crossing bars in one cell, whose counters the Bold pen would close; perthousand comes on top of percent.",
+      "Bold": {
+        "shapes": {"superiorWeight": 0.68, "tildeWidth": 0.88},
+        "relief": {
+          "AE": 0.86, "OE": 0.88, "ae": 0.86, "oe": 0.86, "ampersand": 0.9, "cent": 0.9, "percent": 0.84, "perthousand": 0.84,
+          "numero": 0.84, "rupee": 1.04, "trademark": 0.9, "currency": 0.91
+        }
+      }
     },
     "strokeFactor": {"stemM": 0.851, "diagonalM": 0.872},
     "slab": {

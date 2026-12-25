@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Lslash" format="2">
+  <advance width="1180"/>
+  <unicode hex="0141"/>
+  <anchor x="612" y="0" name="bottom"/>
+  <anchor x="437" y="1456" name="top"/>
+  <outline>
+    <contour>
+      <point x="253.0" y="0.0" type="line"/>
+      <point x="541.0" y="0.0" type="line"/>
+      <point x="541.0" y="1456.0" type="line"/>
+      <point x="253.0" y="1456.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="531.0" y="0.0" type="line"/>
+      <point x="1033.0" y="0.0" type="line"/>
+      <point x="1033.0" y="243.0" type="line"/>
+      <point x="531.0" y="243.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="123.0" y="614.0" type="line"/>
+      <point x="123.0" y="376.0" type="line"/>
+      <point x="841.0" y="755.0" type="line"/>
+      <point x="841.0" y="992.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>L + slash across the stem (vertical cuts)</string>
+    </dict>
+  </lib>
+</glyph>

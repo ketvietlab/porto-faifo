@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="quoteleft" format="2">
+  <advance width="1180"/>
+  <unicode hex="2018"/>
+  <outline>
+    <contour>
+      <point x="435.0" y="976.0" type="curve" smooth="yes"/>
+      <point x="435.0" y="892.0"/>
+      <point x="503.0" y="824.0"/>
+      <point x="587.0" y="824.0" type="curve" smooth="yes"/>
+      <point x="671.0" y="824.0"/>
+      <point x="739.0" y="892.0"/>
+      <point x="739.0" y="976.0" type="curve" smooth="yes"/>
+      <point x="739.0" y="1060.0"/>
+      <point x="671.0" y="1128.0"/>
+      <point x="587.0" y="1128.0" type="curve" smooth="yes"/>
+      <point x="503.0" y="1128.0"/>
+      <point x="435.0" y="1060.0"/>
+    </contour>
+    <contour>
+      <point x="443.0" y="988.0" type="line"/>
+      <point x="648.0" y="1098.0" type="line"/>
+      <point x="742.0" y="1456.0" type="line"/>
+      <point x="578.0" y="1456.0" type="line"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>vn.ketviet.construction</key>
+      <string>’ rotated 180°</string>
+    </dict>
+  </lib>
+</glyph>

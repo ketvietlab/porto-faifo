@@ -80,7 +80,9 @@ class MarkMaker:
         self.w = {
             "circ": {"": 650, ".case": 650},
             "breve": {"": 630, ".case": 640},
-            "tilde": {"": 620, ".case": 660},
+            # ``tildeWidth`` keeps the tilde clear of the horn in ỡ where a
+            # fixed cell sets the two close (Mono Bold).
+            "tilde": {s: w * b.sh.get("tildeWidth", 1.0) for s, w in (("", 620), (".case", 660))},
         }
         self.stack_gap = {"": 58, ".case": 36}
         # Heavier masters: widths open up by ``markWidth`` (circumflex, breve,
